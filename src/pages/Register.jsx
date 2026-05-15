@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { UserContext } from "../context/UserContext";
 
 const Register = () => {
-
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const { register } = useContext(UserContext);
 
-    const validarDatos = (e) => {
+    const validarDatos = async (e) => {
         e.preventDefault();
 
         if (!email || !password || !confirmPassword) {
@@ -22,7 +23,7 @@ const Register = () => {
             return;
         }
 
-        alert("¡Registro exitoso!");
+        await register(email, password);
     };
 
     return (

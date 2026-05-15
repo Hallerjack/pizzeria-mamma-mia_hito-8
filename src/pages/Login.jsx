@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { UserContext } from "../context/UserContext";
 
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const { login } = useContext(UserContext);
 
-    const validarLogin = (e) => {
+    const validarLogin = async (e) => {
         e.preventDefault();
 
         if (!email || !password) {
@@ -16,32 +18,32 @@ const Login = () => {
             return;
         }
 
-        alert("¡Login exitoso!");
+        await login(email, password);
     };
 
     return (
         <div className="auth-container">
-            <form class="auth-form" onSubmit={validarLogin}>
+            <form className="auth-form" onSubmit={validarLogin}>
                 <h2>Login</h2>
-                <div class="form-group">
+                <div className="form-group">
                     <label>Email</label>
                     <input
                         type="email"
-                        class="form-control"
+                        className="form-control"
                         onChange={(e) => setEmail(e.target.value)}
                         value={email}
                     />
                 </div>
-                <div class="form-group">
+                <div className="form-group">
                     <label>Contraseña</label>
                     <input
                         type="password"
-                        class="form-control"
+                        className="form-control"
                         onChange={(e) => setPassword(e.target.value)}
                         value={password}
                     />
                 </div>
-                <button type="submit" class="btn btn-primary">Ingresar</button>
+                <button type="submit" className="btn btn-primary">Ingresar</button>
             </form>
         </div>
     );
