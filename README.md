@@ -2,7 +2,7 @@
 
 Proyecto individual, separado por **Hitos**, para el módulo de **React** de la carrera **Desarrollador Front-End** de **Academia Desafío Latam**.
 
-## Hito 7
+## Hito 8
 
 En este Hito validaremos nuestros conocimientos de React Router II. Para lograrlo, necesitarás aplicar los conocimientos adquiridos hasta el momento.
 
@@ -12,34 +12,87 @@ Tiempo asociado: 2 horas cronológicas.
 
 ### Descripción
 
-En este hito seguiremos trabajando con React Router, implementaremos rutas protegidas y vamos a utilizar el hook useParams para obtener el id de la pizza en la página de Pizza.jsx.
+En este hito final vamos a implementar la autenticación real con el backend utilizando JWT. 
 
-Para este hito vamos a utilizar el siguiente endpoint de la API de pizzas:
+Para lo cual consumiremos las siguientes rutas del backend:
+
+#### Auth:
 
 ```javascript
-    GET /api/pizzas/:id
+    POST /api/auth/login
+    POST /api/auth/register
+```
+
+Body:
+
+```javascript
+    {
+    "email": "test@example.com", 
+    "password": "123123"
+    }
+```
+#### Checkout & Profile:
+
+Esta ruta requiere un token JWT en el header, el token se obtiene en el endpoint de Auth explicado en el item siguiente (JWT).
+
+Además puedes enviar un carrito con los productos a comprar, esto es solo una simulación, no se guarda en la base de datos.
+
+```javascript
+    POST /api/checkouts
+```
+Body:
+
+```javascript
+    {
+    "cart": [...]
+    }
+```
+
+Endpoint para obtener el perfil del usuario autenticado. Necesitas enviar el token JWT en el header.
+
+```javascript
+    GET /api/auth/me
+```
+
+Para  obtener  el  token  JWT,  se  debe  hacer  una  petición a /api/auth/login o a /api/auth/register con el body correspondiente.
+
+El token JWT se debe enviar en el header Authorization de la siguiente manera:
+
+```javascript
+    Authorization Bearer token_jwt
+```
+
+Ejemplo con fetch:
+
+```javascript
+    await fetch("http://localhost:5000/api/checkout", { 
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json", Authorization: `Bearer token_jwt`,
+        },
+        body: JSON.stringify({ 
+            cart: carrito,
+        }),
+    });
 ```
 
 ### Requerimientos
 
-1.	Implementa useParams para obtener el id de la pizza en la página de Pizza.jsx. Con el id obtenido, realiza una petición a la API para obtener la información de la pizza y mostrarla en la página. (2 puntos)
+1.	En el UserContext, implementa los métodos para hacer login y register, consumiendo las rutas /api/auth/login y /api/auth/register respectivamente. Estas rutas te devolverán un token JWT y un email que debes almacenar sus respectivos estados. (2 puntos)
 
-Tips: Puedes además implementar Link en el componente CardPizza.jsx para redirigir a la página de Pizza.jsx con el id de la pizza.
+2.	En el UserContext, implementa un método para hacer logout, este método debe eliminar el token y el email del estado. (1 punto)
 
-2.	Crea un UserContext para almacenar el token (simulado) que estamos utilizando en el Navbar.jsx, Por ahora este context tiene que tener las siguientes características:
+3.	En el UserContext, implementa un método para obtener el perfil del usuario autenticado, consumiendo la ruta /api/auth/me. (1 punto)
 
--	Un estado que almacene el token, por defecto, estará en true.
--	Un método logout que cambie el estado del token a false.
+4.	Tanto la página de Login como la de Register, deben implementar los métodos creados en UserContext para acceder al sistema. (2 puntos)
 
-(2 puntos)
+5.	En la página profile, muestra el email del usuario autenticado y un botón para cerrar sesión. (1 punto)
 
-3.	Utiliza el UserContext en el Navbar.jsx, al hacer click en el botón de logout, se debe ejecutar el método logout. (2 puntos)
+6.	El botón logout del navbar debe cerrar la sesión del usuario. (1 punto)
 
-Tips: Recuerda que cuando el token es true, debe mostrar los botones de: Profile, Logout. Cuando el token es false, debe mostrar los botones de: Login, Register. Home y Total siempre deben estar visibles.
+7.	En la página de Cart.jsx, implementa el método para enviar el carrito de compras al backend, consumiendo la ruta /api/checkouts. (1 punto)
 
-4.	Utiliza el UserContext en la página de Cart.jsx, deshabilita el botón "pagar" en caso de que el token sea false. (1 punto)
-
-5.	Implementa la ruta protegida para "/profile". Si el token es false, redirige a "/login". Además, si el token es true, los usuarios no deberían poder acceder a la página de login y register (los puedes redirigir al home). (3 puntos)
+8.	En la página de Cart.jsx, muestra un mensaje de éxito cuando se haya realizado la compra. (1 punto)
 
 
 ## Lenguajes utilizados
