@@ -112,6 +112,6 @@ Ejemplo con fetch:
 ## 👨‍💻 Autor
 Fernando González Díaz - Diseñador web / Desarrollador Front-End
 
----
+----
 
 *Proyecto desarrollado como parte del bootcamp Full Stack JavaScript de Desafío Latam - 2026*
